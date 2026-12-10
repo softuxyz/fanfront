@@ -1,0 +1,12 @@
+node_modules
+build
+.svelte-kit
+brag-output
+.git
+.claude
+.vscode
+.env
+.env.*
+!.env.example
+*.md
+docs

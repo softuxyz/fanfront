@@ -1,0 +1,11 @@
+services:
+  fanfront:
+    build: .
+    # or, once you publish an image:  image: ghcr.io/<you>/fanfront:latest
+    container_name: fanfront
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
