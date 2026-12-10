@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://fanfront.softu.xyz"><strong>Website</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/self-hosting.md">Self-hosting guide</a> ·
   <a href="#features">Features</a> ·
