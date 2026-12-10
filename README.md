@@ -18,8 +18,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/intro.mp4"><img src="docs/intro.jpg" alt="Watch the 30-second intro" width="860" /></a><br />
-  <sub>▶ <a href="docs/intro.mp4">Watch the 30-second intro</a></sub>
+  <a href="https://fanfront.softu.xyz/assets/intro.mp4"><img src="https://raw.githubusercontent.com/softuxyz/fanfront-site/main/assets/intro-preview.webp" alt="FanFront's 30-second intro: pop-ups pile onto a wiki page, then FanFront searches, reads and edits it cleanly" width="860" /></a><br />
+  <sub>Click to watch with sound</sub>
 </p>
 
 <p align="center">
