@@ -144,6 +144,8 @@ npm run build      # production build into build/
 
 Issues and pull requests are welcome. Please run `npm run check` before opening a PR.
 
+Working with an AI coding agent? [`AGENTS.md`](AGENTS.md) and [`docs/agents/`](docs/agents/README.md) explain the project, its conventions and how to contribute. `CLAUDE.md` and `GEMINI.md` point there too.
+
 ## License
 
 [MIT](LICENSE). The list of independent wikis in `src/lib/server/indie/wikis.json` comes from [Indie Wiki Buddy](https://github.com/IndieWikiBuddy/indie-wiki-buddy) by Kevin Payravi, also under the MIT license ([copy](src/lib/server/indie/LICENSE-indie-wiki-buddy)). Wiki content shown by FanFront is not covered by this license. It belongs to its authors under each wiki's own license.
