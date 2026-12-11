@@ -40,6 +40,7 @@ FanFront talks to Fandom through its public MediaWiki API and renders the pages 
 
 ## Features
 
+- **Independent wikis first.** Many communities have left Fandom, like the [Minecraft Wiki](https://minecraft.wiki). When a wiki has an independent or official home, FanFront points you there, or takes you straight there if you prefer. The list comes from [Indie Wiki Buddy](https://github.com/IndieWikiBuddy/indie-wiki-buddy).
 - **Search all of Fandom.** Type a name and get live results from Fandom's wiki directory, in any language. You can also paste any Fandom link.
 - **Read:** articles, talk pages, categories, file pages, search inside a wiki, random page, recent changes, history and diffs. Tabbers, collapsible sections and infoboxes work without Fandom's scripts.
 - **Edit:** whole pages or one section, new talk topics, preview and "show changes", undo, rollback and restoring old versions. Ctrl+S saves, and the editor warns before you leave with unsaved changes.
@@ -49,6 +50,7 @@ FanFront talks to Fandom through its public MediaWiki API and renders the pages 
 - **Special pages:** all pages, new pages, categories, logs, files, users and maintenance reports. `Special:` links redirect to these.
 - **Comfort:** light and dark themes, a sticky table of contents, a layout that works on phones, and "continue reading" on the home page.
 - **Private by default:** no trackers, no analytics, and no referrer sent to Fandom's image server. Your login is held only in the server's memory.
+- **Knows when it's out of date.** A banner tells you when a newer FanFront is out. The server checks GitHub every few hours, sending only its version, and `UPDATE_CHECK=off` turns that off.
 
 ## Quick start
 
@@ -110,6 +112,7 @@ The server fetches pages from the API, strips scripts and ads out of the HTML, r
 | `src/lib/server/rewrite.ts` | Cleans article HTML: removes scripts and ads, fixes lazy images, rewrites links, adds section edit links |
 | `src/lib/server/session.ts` | In-memory sessions |
 | `src/lib/server/wikisearch.ts` | Search across all of Fandom's wikis |
+| `src/lib/server/indie/` | Fandom wikis that moved elsewhere, from Indie Wiki Buddy. A weekly workflow opens a PR when the list changes; run `node scripts/update-indie-wikis.mjs` to refresh it by hand |
 | `src/lib/server/discussions.ts`, `comments.ts`, `walls.ts` | Fandom's social features |
 | `src/lib/components/WikiContent.svelte` | Renders article HTML and runs tabbers and collapsibles |
 | `src/lib/wiki-content.css` | Styling for wiki content: infoboxes, tables, galleries… |
@@ -143,4 +146,4 @@ Issues and pull requests are welcome. Please run `npm run check` before opening 
 
 ## License
 
-[MIT](LICENSE). Wiki content shown by FanFront is not covered by this license. It belongs to its authors under each wiki's own license.
+[MIT](LICENSE). The list of independent wikis in `src/lib/server/indie/wikis.json` comes from [Indie Wiki Buddy](https://github.com/IndieWikiBuddy/indie-wiki-buddy) by Kevin Payravi, also under the MIT license ([copy](src/lib/server/indie/LICENSE-indie-wiki-buddy)). Wiki content shown by FanFront is not covered by this license. It belongs to its authors under each wiki's own license.

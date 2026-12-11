@@ -23,6 +23,9 @@ All settings are environment variables, and all are optional. Copy [`.env.exampl
 | `ORIGIN` | (none) | The public URL people use, such as `https://wiki.example.com`. **Set this whenever FanFront is behind a domain or a reverse proxy**, otherwise logging in and editing fail. |
 | `PROTOCOL_HEADER`, `HOST_HEADER` | (none) | An alternative to `ORIGIN`: trust the proxy's `x-forwarded-proto` and `x-forwarded-host` headers. |
 | `BODY_SIZE_LIMIT` | `512K` (`12M` in Docker) | Largest request FanFront accepts. Raise it to upload big files to a wiki. |
+| `INDIE_WIKIS` | `banner` | What to do on a Fandom wiki that has an independent or official home elsewhere: `banner` shows a note linking to it, `redirect` sends readers straight there, `off` does neither. Each visitor can change it at the bottom of the home page. |
+| `UPDATE_CHECK` | `on` | Every 6 hours the server asks GitHub whether FanFront has changed since your build, sending only the build's commit id. Pages show a banner when an update is out. Set to `off` to never check. |
+| `UPDATE_REPO` | `softuxyz/fanfront` | Where to look for updates, as `owner/name` or `owner/name@branch`. Point it at your fork if you run one. |
 
 A few things to know before running it:
 
@@ -207,6 +210,10 @@ npm ci && npm run build && sudo systemctl restart fanfront   # systemd
 ```
 
 Updating restarts the server, so you'll need to log in again.
+
+FanFront tells you when to do this: when the repository has changes since your build (other than documentation), every page shows a banner saying how many updates you're behind, with links to this section and to the list of changes. Anyone can hide it until the next update. The home page footer shows the version you're running.
+
+The check relies on the build knowing its commit. Builds from a git checkout, including `docker compose up --build`, find it on their own. If you build the image somewhere without the `.git` folder, pass it in: `docker build --build-arg FANFRONT_COMMIT=$(git rev-parse HEAD) .`
 
 ## Troubleshooting
 

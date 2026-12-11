@@ -5,6 +5,7 @@
 	import SearchBox from '#lib/components/SearchBox.svelte';
 	import LogoMark from '#lib/components/LogoMark.svelte';
 	import NotificationsBell from '#lib/components/NotificationsBell.svelte';
+	import IndieBanner from '#lib/components/IndieBanner.svelte';
 	import { pageUrl, titleToPath, userUrl } from '#lib/wiki.ts';
 	import type { LayoutProps } from './$types';
 
@@ -93,6 +94,9 @@
 </header>
 
 <div class="content" dir={data.site.dir} lang={data.site.lang}>
+	{#if data.indie}
+		<div dir="ltr" lang="en"><IndieBanner indie={data.indie} mode={data.indieMode} wiki={data.wiki} /></div>
+	{/if}
 	{@render children()}
 </div>
 

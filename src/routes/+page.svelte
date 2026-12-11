@@ -229,6 +229,7 @@
 									{#if w.language}<span class="tag">{w.language}</span>{/if}
 									{#if w.hub}<span class="tag">{w.hub}</span>{/if}
 									{#if w.pageCount}<span class="tag">{w.pageCount.toLocaleString()}+ pages</span>{/if}
+									{#if data.indie?.[w.id]}<span class="tag indie" title="Also at {data.indie[w.id].url}">Moved: {data.indie[w.id].name}</span>{/if}
 								</div>
 								{#if w.description}<p class="desc">{w.description}</p>{/if}
 							</div>
@@ -291,6 +292,24 @@
 		<footer class="foot muted">
 			Wiki content comes from Fandom and its communities under each wiki's own license (usually
 			CC BY-SA). FanFront is not affiliated with Fandom.
+			<form class="indie-pref" method="post" action="/settings/indie">
+				<input type="hidden" name="back" value="/" />
+				<label>
+					When a wiki has an independent home
+					<select name="mode" value={data.mode} onchange={(e) => e.currentTarget.form?.requestSubmit()}>
+						<option value="banner">show a note</option>
+						<option value="redirect">go there</option>
+						<option value="off">do nothing</option>
+					</select>
+				</label>
+				<noscript><button>Save</button></noscript>
+				<span>
+					· list from <a href="https://github.com/IndieWikiBuddy/indie-wiki-buddy" rel="noopener">Indie Wiki Buddy</a>
+				</span>
+			</form>
+			<p class="version">
+				FanFront {data.version || '(unknown version)'}{data.update ? ` · ${data.update.behind} behind` : ''}
+			</p>
 		</footer>
 	{/if}
 </div>
@@ -692,6 +711,26 @@
 		border-radius: 999px;
 		background: var(--surface-2);
 		color: var(--muted);
+	}
+	.tag.indie {
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.version {
+		margin: 0.5rem 0 0;
+		font-family: var(--mono);
+		font-size: 0.75rem;
+	}
+	.indie-pref {
+		margin-top: 0.75rem;
+	}
+	.indie-pref select {
+		font: inherit;
+		color: inherit;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		padding: 0.1em 0.3em;
 	}
 	.desc {
 		margin: 0.4rem 0 0;

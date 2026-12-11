@@ -2,7 +2,10 @@ node_modules
 build
 .svelte-kit
 brag-output
-.git
+# .git is kept so the build can record which commit it is (it never reaches
+# the final image). Its object store is left out.
+.git/objects
+.git/lfs
 .claude
 .vscode
 .env

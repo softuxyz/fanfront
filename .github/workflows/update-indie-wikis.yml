@@ -1,0 +1,65 @@
+# Refreshes src/lib/server/indie/wikis.json from Indie Wiki Buddy every week
+# and opens (or updates) a pull request when the list of wikis changed.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" under
+# Settings → Actions → General → Workflow permissions.
+
+name: Update independent wikis
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-indie-wikis
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: automation/update-indie-wikis
+      FILE: src/lib/server/indie/wikis.json
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch the latest list
+        run: node scripts/update-indie-wikis.mjs
+
+      - name: Open or update the pull request
+        run: |
+          if git diff --quiet -- "$FILE"; then
+            echo "No changes."
+            exit 0
+          fi
+
+          upstream=$(node -p "require('./$FILE').commit.slice(0, 7)")
+          summary=$(git diff --numstat -- "$FILE" | awk '{print "+" $1 " / -" $2 " lines"}')
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$BRANCH"
+          git add "$FILE"
+          git commit -m "Update independent wikis from Indie Wiki Buddy $upstream"
+          git push --force origin "$BRANCH"
+
+          body="Refreshed \`$FILE\` from [Indie Wiki Buddy](https://github.com/IndieWikiBuddy/indie-wiki-buddy/commit/$(node -p "require('./$FILE').commit")) ($summary).
+
+          Check the diff before merging: these entries decide where FanFront links and redirects readers."
+
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "Update independent wikis ($upstream)" --body "$body"
+          else
+            gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
+              --title "Update independent wikis ($upstream)" --body "$body"
+          fi

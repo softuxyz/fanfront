@@ -5,6 +5,8 @@ FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
+# Set by CI if .git isn't in the build context.
+ARG FANFRONT_COMMIT
 COPY . .
 RUN npm run build && npm prune --omit=dev
 

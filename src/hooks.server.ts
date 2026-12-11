@@ -1,5 +1,11 @@
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
+import { refreshUpdateInfo } from '#lib/server/updates.ts';
 import { getSession, SESSION_COOKIE } from '#lib/server/session.ts';
+
+// Check for a newer FanFront as soon as the server starts.
+export const init: ServerInit = () => {
+	refreshUpdateInfo();
+};
 
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.session = getSession(event.cookies.get(SESSION_COOKIE));
