@@ -4,7 +4,6 @@ Work that would help FanFront most, roughly in priority order. These are suggest
 
 ## 1. Safety net
 
-- **CI for pull requests**: a workflow that runs `npm ci`, `npm run check` and `npm run build` on every push and PR. Cheap and catches most breakage.
 - **Unit tests with Vitest** for the pure functions that carry the most risk:
   - `rewriteHtml`: scripts, iframes and `on*` attributes removed, `javascript:` URLs dropped, links mapped, section edit links;
   - `resolveInput`, `titleToPath`, `titleInfo`, `isWikiId` in `wiki.ts`;

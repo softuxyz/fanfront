@@ -20,7 +20,7 @@ No account or API key is needed to read. To test editing you need a Fandom accou
 
 ## Verifying
 
-There is no automated test suite yet. Before calling a change done:
+CI (`.github/workflows/ci.yml`) type-checks, builds and smoke-tests every push and pull request, and builds the Docker image. There is no unit-test suite yet. Before calling a change done, run the same checks locally:
 
 ```bash
 npm run check      # svelte-check + TypeScript: must report 0 errors and 0 warnings
@@ -52,6 +52,7 @@ For server-side changes, `curl` against the dev server is quick: `curl -s -o /de
 
 ## Pull requests
 
+- CI must be green before merging.
 - Describe what changed for users, how you verified it, and anything you couldn't verify.
 - Screenshots for UI changes (light and dark).
 - PRs from the weekly "Update independent wikis" workflow change only `src/lib/server/indie/wikis.json`. Skim the diff for unexpected destinations before merging.

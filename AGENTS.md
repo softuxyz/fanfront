@@ -24,7 +24,7 @@ npm run check      # must report 0 errors, 0 warnings
 npm run build      # must succeed
 ```
 
-Node 20.19+. There is no test suite yet: also load the pages you changed in the dev server.
+Node 20.19+. CI (`.github/workflows/ci.yml`) runs the check and build on every push and PR. There is no unit-test suite yet: also load the pages you changed in the dev server.
 
 ## Non-negotiables
 
