@@ -56,4 +56,4 @@ Shared client and server helpers live in `src/lib/` (`wiki.ts`, `special.ts`, `i
 ## Automation
 
 - `.github/workflows/update-indie-wikis.yml`: weekly, runs `scripts/update-indie-wikis.mjs` and opens a pull request when the list of independent wikis changes. Review those PRs: they decide where readers get redirected.
-- `.github/workflows/ci.yml`: on every push to `main` and every pull request, runs `npm run check -- --fail-on-warnings` and `npm run build` on Node 20.19 and 24, starts the built server and requests the home page, and builds the Docker image.
+- `.github/workflows/ci.yml`: on every push to `main` and every pull request, runs `npm run check -- --fail-on-warnings` and `npm run build` on Node 22.17 and 24, starts the built server and requests the home page, and builds the Docker image.

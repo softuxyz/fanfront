@@ -54,7 +54,7 @@ FanFront talks to Fandom through its public MediaWiki API and renders the pages 
 
 ## Quick start
 
-You need **Node.js 20.19 or newer**.
+You need **Node.js 22.17 or newer**.
 
 ```bash
 git clone https://github.com/softuxyz/fanfront.git

@@ -7,7 +7,7 @@ npm install
 npm run dev        # http://localhost:5173, hot reload
 ```
 
-Requires Node 20.19+. `.npmrc` sets `engine-strict=true`, so older Node versions fail at install.
+Requires Node 22.17+. `.npmrc` sets `engine-strict=true`, so older Node versions fail at install.
 
 No account or API key is needed to read. To test editing you need a Fandom account and a bot password (see the README, "Logging in to edit"). Never use or ask for a real user's main Fandom password.
 

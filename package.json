@@ -33,6 +33,6 @@
 	"description": "An ad-free, self-hostable front end for Fandom wikis: read, search and edit without ads or pop-ups.",
 	"license": "MIT",
 	"engines": {
-		"node": ">=20.19"
+		"node": ">=22.17"
 	}
 }

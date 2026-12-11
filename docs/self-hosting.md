@@ -35,7 +35,7 @@ A few things to know before running it:
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org) 20.19 or newer (`node -v` shows your version).
+You need [Node.js](https://nodejs.org) 22.17 or newer (`node -v` shows your version).
 
 ```bash
 git clone https://github.com/softuxyz/fanfront.git
@@ -73,7 +73,7 @@ To see the logs, run `docker compose logs -f`.
 
 This option is good for a VPS or a Raspberry Pi without Docker.
 
-1. Install Node.js 20.19 or newer from your distribution or from [nodejs.org](https://nodejs.org/en/download).
+1. Install Node.js 22.17 or newer from your distribution or from [nodejs.org](https://nodejs.org/en/download).
 2. Create a user and build the app:
 
    ```bash

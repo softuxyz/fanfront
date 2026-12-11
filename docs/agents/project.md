@@ -5,7 +5,7 @@ FanFront is a self-hosted front end for [Fandom](https://www.fandom.com) wikis. 
 - Repository: <https://github.com/softuxyz/fanfront> (MIT)
 - Website: <https://fanfront.softu.xyz>, from a separate repo (`softuxyz/fanfront-site`, a plain static site)
 - Stack: SvelteKit 3 with Svelte 5 (runes), Vite 8, TypeScript, `adapter-node`. Runtime dependencies are only `node-html-parser` and `tough-cookie`.
-- Node 20.19 or newer.
+- Node 22.17 or newer (SvelteKit 3 requires it).
 
 ## Who uses it
 
