@@ -1,7 +1,7 @@
 {
 	"source": "Indie Wiki Buddy",
-	"commit": "c1bd641d0ebc5258d184b6d5b80f61682eb414ac",
-	"generated": "2026-12-13T06:52:04+00:00",
+	"commit": "34461fa68b9a3fe5bd310747cea935d1c2549a9f",
+	"generated": "2026-12-19T07:44:00+00:00",
 	"wikis": {
 		"1000xresist": {
 			"name": "1000xRESIST Wiki",
@@ -1334,6 +1334,18 @@
 			"official": true,
 			"host": "wiki.gg"
 		},
+		"bopathoftheteallotus": {
+			"name": "Bō Path of the Teal Lotus Wiki",
+			"base": "bopathoftheteallotus.wiki.gg",
+			"platform": "mediawiki",
+			"contentPath": "/wiki/",
+			"prefix": "",
+			"suffix": "",
+			"mainPage": "Bō:_Path_of_the_Teal_Lotus_Wiki",
+			"originMainPage": "Bō:_Path_of_the_Teal_Lotus_Wiki",
+			"official": true,
+			"host": "wiki.gg"
+		},
 		"boxboy": {
 			"name": "BOXBOY WIKI!",
 			"base": "boxboy.wiki",
@@ -1518,6 +1530,18 @@
 			"official": false,
 			"host": "wiki.gg"
 		},
+		"carrion-game": {
+			"name": "Carrion Wiki",
+			"base": "carrion.wiki.gg",
+			"platform": "mediawiki",
+			"contentPath": "/wiki/",
+			"prefix": "",
+			"suffix": "",
+			"mainPage": "Carrion_Wiki",
+			"originMainPage": "Carrion_Game_Wiki",
+			"official": false,
+			"host": "wiki.gg"
+		},
 		"caseoh": {
 			"name": "CaseOh Wiki",
 			"base": "caseoh.wiki",
@@ -1555,7 +1579,7 @@
 		},
 		"celestegame": {
 			"name": "Celeste Wiki",
-			"base": "celeste.ink",
+			"base": "celestegame.wiki",
 			"platform": "mediawiki",
 			"contentPath": "/wiki/",
 			"prefix": "",
@@ -2188,6 +2212,18 @@
 			"originMainPage": "Darkest_Dungeon_Wiki",
 			"official": true,
 			"host": "wiki.gg"
+		},
+		"darkesthours": {
+			"name": "Darkest Hours Wiki",
+			"base": "darkesthours.miraheze.org",
+			"platform": "mediawiki",
+			"contentPath": "/wiki/",
+			"prefix": "",
+			"suffix": "",
+			"mainPage": "Main_Page",
+			"originMainPage": "Darkest_Hours_Wiki",
+			"official": false,
+			"host": "Miraheze"
 		},
 		"dashbored": {
 			"name": "DashBored Wiki",
